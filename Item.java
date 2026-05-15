@@ -120,75 +120,75 @@ public class Item {
     }
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        while (true) {
-            System.out.println("Program is running!");
-            System.out.println("Please Enter a choice:");
-            System.out.println("1- add item");
-            System.out.println("2- remove item");
-            System.out.println("3- search item by name");
-            System.out.println("4- filter items by type");
-            System.out.println("5- sort items");
-            System.out.println("6- Show all items");
-
-            String input = scanner.nextLine();
-            if (input.equals("exit")) {
-                break;
-            }
-            if (input.equals("1")) {
-                // id name rarity weight type
-                Item newItem = new Item();
-                System.out.println("Please Enter Item Name:");
-                String nameInput = scanner.nextLine();
-                newItem.name = nameInput;
-                System.out.println("Please Enter Item Rarity:");
-                String rarityInput = scanner.nextLine();
-                newItem.rarity = rarityInput;
-                System.out.println("Please Enter Item Weight:");
-                String weightInput = scanner.nextLine();
-                newItem.weight = Integer.parseInt(weightInput);
-                System.out.println("Please Enter Item Type:");
-                String typeInput = scanner.nextLine();
-                newItem.type = Type.valueOf(typeInput.toUpperCase());
-                items.add(newItem);
-            }
-            if (input.equals("2")) {
-                System.out.println("Please Enter Item ID to remove: ");
-                String id = scanner.nextLine();
-                removeItem(Integer.parseInt(id));
-            }
-            if (input.equals("3")) {
-                System.out.println("Please Enter Item Name to Find: ");
-                String name = scanner.nextLine();
-                Item itemFound = searchByName(name);
-                printItems(itemFound);
-            }
-            if (input.equals("4")) {
-                System.out.println("Please Enter type to filter (tool/weapon/food): ");
-                String type = scanner.nextLine();
-                List<Item> filteredList = filterByType(type);
-                for (int i = 0; i < filteredList.size(); i++) {
-                    printItems(filteredList.get(i));
+        try (Scanner scanner = new Scanner(System.in)) {
+            while (true) {
+                System.out.println("Program is running!");
+                System.out.println("Please Enter a choice:");
+                System.out.println("1- add item");
+                System.out.println("2- remove item");
+                System.out.println("3- search item by name");
+                System.out.println("4- filter items by type");
+                System.out.println("5- sort items");
+                System.out.println("6- Show all items");
+                
+                String input = scanner.nextLine();
+                if (input.equals("exit")) {
+                    break;
+                }
+                if (input.equals("1")) {
+                    // id name rarity weight type
+                    Item newItem = new Item();
+                    System.out.println("Please Enter Item Name:");
+                    String nameInput = scanner.nextLine();
+                    newItem.name = nameInput;
+                    System.out.println("Please Enter Item Rarity:");
+                    String rarityInput = scanner.nextLine();
+                    newItem.rarity = rarityInput;
+                    System.out.println("Please Enter Item Weight:");
+                    String weightInput = scanner.nextLine();
+                    newItem.weight = Integer.parseInt(weightInput);
+                    System.out.println("Please Enter Item Type:");
+                    String typeInput = scanner.nextLine();
+                    newItem.type = Type.valueOf(typeInput.toUpperCase());
+                    items.add(newItem);
+                }
+                if (input.equals("2")) {
+                    System.out.println("Please Enter Item ID to remove: ");
+                    String id = scanner.nextLine();
+                    removeItem(Integer.parseInt(id));
+                }
+                if (input.equals("3")) {
+                    System.out.println("Please Enter Item Name to Find: ");
+                    String name = scanner.nextLine();
+                    Item itemFound = searchByName(name);
+                    printItems(itemFound);
+                }
+                if (input.equals("4")) {
+                    System.out.println("Please Enter type to filter (tool/weapon/food): ");
+                    String type = scanner.nextLine();
+                    List<Item> filteredList = filterByType(type);
+                    for (int i = 0; i < filteredList.size(); i++) {
+                        printItems(filteredList.get(i));
+                    }
+                }
+                if (input.equals("5")) {
+                    System.out.println("Please Enter sort type: (weight, name, rarity)");
+                    String type = scanner.nextLine();
+                    List<Item> sortedList = sort(type);
+                    for (int i = 0; i < sortedList.size(); i++) {
+                        printItems(sortedList.get(i));
+                    }
+                }
+                if (input.equals("6")) {
+                    System.out.println("Available Items:");
+                    for (int i = 0; i < items.size(); i++) {
+                        Item itemToShow = items.get(i);
+                        printItems(itemToShow);
+                    }
                 }
             }
-            if (input.equals("5")) {
-                System.out.println("Please Enter sort type: (weight, name, rarity)");
-                String type = scanner.nextLine();
-                List<Item> sortedList = sort(type);
-                for (int i = 0; i < sortedList.size(); i++) {
-                    printItems(sortedList.get(i));
-                }
-            }
-            if (input.equals("6")) {
-                System.out.println("Available Items:");
-                for (int i = 0; i < items.size(); i++) {
-                    Item itemToShow = items.get(i);
-                    printItems(itemToShow);
-                }
-            }
+            System.out.println("Program Terminated!");
         }
-        System.out.println("Program Terminated!");
-        scanner.close();
 
     }
 
